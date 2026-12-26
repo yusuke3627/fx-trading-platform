@@ -125,7 +125,7 @@ lefthook install
 
 ### 変更管理
 - 機能やコードを追加・修正・削除する際は、影響範囲を確認する
-- 構造把握（定義・参照箇所）は Serena MCP を優先し、全文検索は `grep` ではなく `rg` を使う
+- 定義・参照箇所の確認と全文検索には `rg` を使う（`grep` は使わない）
 - `strategy_id`・feature 名（`intelligence/features.py` の定数）・config キーは、コード / `config/*.yaml` / `tests/` / `migrations/` をまたいで参照されるため、変更時は横断検索で追う
 - ドメイン不変条件（下記）に触れる変更は ADR 追加とセットで行う
 - 具体的な検索コマンド例は `.claude/rules/change-management.md` を参照

@@ -24,6 +24,6 @@ rg -w "column_name" migrations src/trading/storage tests
 
 ## 注意点
 
-- 定義・参照箇所の構造把握は Serena MCP（`find_symbol` / `find_referencing_symbols`）を優先し、全文検索は rg を使う
+- 定義・参照箇所の確認と全文検索には `rg` を使う（`grep` は使わない）
 - enum 値（`CommandState` / `FillOrigin` 等）は `migrations/0001_initial.sql` の CHECK 制約にも埋まっているため、値の追加・変更時は SQL 側も確認する
 - ドメイン不変条件に触れる変更（`StrategyContext` のフィールド追加、OMS 状態遷移の変更等）は `tests/unit/test_invariants.py` / `tests/unit/test_state_machine.py` が落ちる。テストを緩める前に ADR を追加して合意を取る
